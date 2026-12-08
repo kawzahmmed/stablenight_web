@@ -1,0 +1,51 @@
+# robots.txt for stablenight.com (CANONICAL DOMAIN)
+# Goal: Maximum crawl visibility for search engines and AI crawlers
+
+# --- Primary Search Engines ---
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# --- Social Preview Crawlers (needed for link cards) ---
+User-agent: Twitterbot
+Allow: /
+
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: LinkedInBot
+Allow: /
+
+User-agent: WhatsApp
+Allow: /
+
+User-agent: TelegramBot
+Allow: /
+
+# --- AI Crawlers (allowed for maximum visibility) ---
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+# --- Catch-all: allow everything else ---
+User-agent: *
+Allow: /
+
+# --- Sitemap (canonical domain only) ---
+Sitemap: https://stablenight.com/sitemap.xml
