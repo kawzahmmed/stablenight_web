@@ -187,34 +187,56 @@ export function IdPage() {
     if (!map) return;
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const cards = Array.from(map.querySelectorAll<HTMLElement>('.g-card'));
-    if (!cards.length || reduceMotion || !('IntersectionObserver' in window)) return;
+    if (!cards.length || reduceMotion) return;
+
+    if (!('IntersectionObserver' in window)) {
+      cards.forEach((c) => c.classList.remove('is-pending'));
+      return;
+    }
 
     cards.forEach((card, i) => {
       card.style.setProperty('--card-index', String(i));
       card.classList.add('is-pending');
     });
 
+    const revealCard = (card: HTMLElement) => {
+      card.classList.remove('is-pending');
+      card.classList.add('is-in');
+      const handler = () => {
+        card.classList.remove('is-in');
+        card.style.removeProperty('--card-index');
+        card.removeEventListener('animationend', handler);
+      };
+      card.addEventListener('animationend', handler);
+    };
+
     const io = new IntersectionObserver(
       (entries, obs) => {
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
-          const card = entry.target as HTMLElement;
-          card.classList.remove('is-pending');
-          card.classList.add('is-in');
-          const handler = () => {
-            card.classList.remove('is-in');
-            card.style.removeProperty('--card-index');
-            card.removeEventListener('animationend', handler);
-          };
-          card.addEventListener('animationend', handler);
-          obs.unobserve(card);
+          revealCard(entry.target as HTMLElement);
+          obs.unobserve(entry.target);
         }
       },
-      { threshold: 0.1, rootMargin: '0px 0px -60px 0px' }
+      { threshold: 0.05, rootMargin: '120px 0px 60px 0px' }
     );
 
     cards.forEach((c) => io.observe(c));
-    return () => io.disconnect();
+
+    // Failsafe for app browsers (Instagram/Discord webviews) where scroll events can stall
+    const fallbackTimer = window.setTimeout(() => {
+      cards.forEach((c) => {
+        if (c.classList.contains('is-pending')) {
+          revealCard(c);
+          io.unobserve(c);
+        }
+      });
+    }, 850);
+
+    return () => {
+      window.clearTimeout(fallbackTimer);
+      io.disconnect();
+    };
   }, []);
 
   return (

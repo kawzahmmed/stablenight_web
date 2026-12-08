@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useState, useCallback, useRef } from 'react';
+import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
 import { I18N, PAGE_META, type Lang, type PageRoute, type TranslationDict } from '../data/i18n';
 
 export type Theme = 'light' | 'dark';
@@ -60,7 +60,6 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLangState] = useState<Lang>(getInitialLang);
   const [route, setRoute] = useState<PageRoute>(() => normalizeRoute(window.location.pathname));
   const [menuOpen, setMenuOpenState] = useState(false);
-  const savedScrollY = useRef(0);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -129,12 +128,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setMenuOpenState((prev) => {
       if (prev === open) return prev;
       if (open) {
-        savedScrollY.current = window.scrollY;
         document.body.classList.add('is-menu-open');
-        window.scrollTo(0, 0);
       } else {
         document.body.classList.remove('is-menu-open');
-        window.scrollTo(0, savedScrollY.current);
       }
       return open;
     });

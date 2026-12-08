@@ -118,13 +118,6 @@ export function ContactPage() {
 
             <div className="contact-side">
               <CopyEmailCard title="Direct Email" />
-              <div className="channel-list">
-                <p className="site-menu__label" style={{ margin: '0 0 0.35rem' }}>Active Channels</p>
-                <a className="channel-link" href="/discord" target="_blank" rel="noopener"><span>Discord</span><span>Community ↗</span></a>
-                <a className="channel-link" href="/bsky" target="_blank" rel="noopener"><span>Bluesky</span><span>@stablenight.com ↗</span></a>
-                <a className="channel-link" href="/instagram" target="_blank" rel="noopener"><span>Instagram</span><span>@stablenight256 ↗</span></a>
-                <a className="channel-link" href="/youtube" target="_blank" rel="noopener"><span>YouTube</span><span>@stablenight ↗</span></a>
-              </div>
             </div>
           </div>
         </div>
