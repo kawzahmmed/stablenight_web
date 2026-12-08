@@ -16,8 +16,8 @@ export const I18N = {
     menu_id_desc: 'Verified identity, docs & link map',
     menu_about_desc: 'The studio, ethos & craft',
     menu_contact_desc: 'Direct email & studio inquiries',
-    home_eyebrow: 'Stable Night Studio',
-    home_title: 'Built for the night shift.',
+    home_eyebrow: 'A long-forgotten dream',
+    home_title: 'A boy in black uniform, mask cracked crimson.',
     home_lede:
       'An independent creative home for late-hour writing, serialized books, and ID. — our verified identity and link hub connecting every story, doc, and social channel.',
     home_cta_id: 'Open ID.',
@@ -124,8 +124,8 @@ export const I18N = {
     menu_id_desc: 'Identitas resmi, dokumentasi & peta tautan',
     menu_about_desc: 'Studio, prinsip & karya',
     menu_contact_desc: 'Email langsung & pesan studio',
-    home_eyebrow: 'Studio Stable Night',
-    home_title: 'Dibuat untuk shift malam.',
+    home_eyebrow: 'Sebuah mimpi yang lama terlupakan',
+    home_title: 'Anak laki-laki berseragam hitam, topeng retak merah tua.',
     home_lede:
       'Rumah kreatif independen untuk tulisan larut malam, buku berseri, dan ID. — pusat identitas dan tautan resmi yang menghubungkan setiap cerita, dokumen, dan kanal sosial kami.',
     home_cta_id: 'Buka ID.',
@@ -232,8 +232,8 @@ export const I18N = {
     menu_id_desc: '公式アイデンティティ・ドキュメント・リンクマップ',
     menu_about_desc: 'スタジオの理念と制作',
     menu_contact_desc: 'メール・お問い合わせフォーム',
-    home_eyebrow: 'Stable Night スタジオ',
-    home_title: '夜勤のために生まれた場所。',
+    home_eyebrow: '遠い昔の忘れられた夢',
+    home_title: '黒い制服の少年、深紅にひび割れた仮面。',
     home_lede:
       '深夜の執筆、連載小説、そしてすべての物語・ドキュメント・SNS をひとつに結ぶ公式拠点「ID.」を収めた独立クリエイティブスタジオです。',
     home_cta_id: 'ID. を開く',
@@ -332,7 +332,7 @@ export type PageRoute = '/' | '/books' | '/id' | '/about' | '/contact';
 
 export const PAGE_META: Record<PageRoute, { title: string; description: string }> = {
   '/': {
-    title: 'Stable Night — Built for the night shift',
+    title: 'Stable Night — A boy in black uniform, mask cracked crimson.',
     description: 'Stable Night — independent writing, books, and the ID. links hub.',
   },
   '/books': {
