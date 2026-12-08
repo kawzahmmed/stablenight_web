@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terms — Stable Night</title>
+  <meta name="description" content="Terms of Use for Stable Night websites, publications, and ID. links.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('carbon-theme'); } catch (e) {}
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', theme === 'dark' ? '#08080a' : '#ffffff');
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #ffffff;
+      --card-bg: #ffffff;
+      --surface-alt: #f5f5f7;
+      --ink: #0a0a0b;
+      --ink-2: #52535c;
+      --ink-3: #8a8b93;
+      --line: #e8e8ec;
+      --line-strong: #d2d2da;
+      --pill-bg: rgba(255, 255, 255, 0.85);
+      --pink: #ff3d8b;
+      --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+      --maxw: 880px;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #08080a;
+      --card-bg: #101014;
+      --surface-alt: #16161c;
+      --ink: #f2f3f7;
+      --ink-2: #a5a6b0;
+      --ink-3: #6b6c76;
+      --line: #1e1e24;
+      --line-strong: #33333c;
+      --pill-bg: rgba(16, 16, 20, 0.85);
+      --pink: #ff5ea4;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.35s, color 0.35s;
+    }
+    .container { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 1.5rem; }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+      transition: background-color 0.35s, border-color 0.35s;
+    }
+    .topbar__inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1rem; height: 64px;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 0.55rem;
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700; font-size: 1rem; letter-spacing: -0.02em;
+      color: var(--ink); text-decoration: none;
+    }
+    .brand__dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--pink);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--pink) 18%, transparent);
+    }
+    .nav {
+      display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap;
+    }
+    .nav a {
+      padding: 0.35rem 0.7rem;
+      border-radius: 6px;
+      font-size: 0.8125rem; font-weight: 500;
+      color: var(--ink-2); text-decoration: none;
+      transition: color 0.18s, background-color 0.18s;
+    }
+    .nav a:hover { color: var(--ink); background: var(--surface-alt); }
+    .nav a.is-active { color: var(--ink); background: var(--surface-alt); font-weight: 600; }
+
+    .theme-btn {
+      position: relative; display: grid; place-items: center;
+      width: 36px; height: 36px; margin-left: 0.25rem; padding: 0;
+      border: 1px solid var(--line); border-radius: 50%;
+      background: var(--pill-bg); color: var(--ink); cursor: pointer;
+      transition: border-color 0.2s, background-color 0.35s, color 0.35s;
+    }
+    .theme-btn:hover { border-color: var(--line-strong); }
+    .theme-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+    .theme-btn svg {
+      position: absolute; width: 15px; height: 15px;
+      fill: none; stroke: currentColor; stroke-width: 2;
+      stroke-linecap: round; stroke-linejoin: round;
+      pointer-events: none;
+      transition: opacity 0.25s, transform 0.4s var(--ease-out);
+    }
+    .theme-btn__sun  { opacity: 0; transform: rotate(-90deg) scale(0.5); }
+    .theme-btn__moon { opacity: 1; transform: rotate(0deg) scale(1); }
+    :root[data-theme="dark"] .theme-btn__sun  { opacity: 1; transform: rotate(0deg) scale(1); }
+    :root[data-theme="dark"] .theme-btn__moon { opacity: 0; transform: rotate(90deg) scale(0.5); }
+
+    .doc-hero {
+      padding: clamp(3rem, 7vw, 4.75rem) 0 2.25rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .eyebrow {
+      margin: 0 0 0.75rem;
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--ink-3);
+    }
+    .doc-title {
+      margin: 0 0 0.9rem;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 700; letter-spacing: -0.03em; line-height: 1.08;
+    }
+    .doc-title em {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-style: italic; font-weight: 400;
+    }
+    .doc-lede {
+      margin: 0; max-width: 60ch;
+      font-size: 1.05rem; color: var(--ink-2);
+    }
+    .meta-strip {
+      display: flex; flex-wrap: wrap; gap: 0.65rem 1.5rem;
+      margin-top: 1.5rem;
+      font-size: 0.8125rem; color: var(--ink-3);
+    }
+
+    .doc-body { padding: 2.5rem 0 4rem; }
+    .doc-grid { display: grid; gap: 1.35rem; }
+    .doc-card {
+      padding: clamp(1.35rem, 3vw, 1.85rem);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--card-bg);
+      transition: background-color 0.35s, border-color 0.35s;
+    }
+    .doc-card h2 {
+      margin: 0 0 0.65rem;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.125rem; font-weight: 700; letter-spacing: -0.015em;
+    }
+    .doc-card p { margin: 0 0 0.8rem; color: var(--ink-2); font-size: 0.9375rem; }
+    .doc-card p:last-child { margin-bottom: 0; }
+    .doc-card a { color: var(--ink); font-weight: 500; }
+
+    .doc-footer {
+      border-top: 1px solid var(--line);
+      padding: 1.75rem 0 2.5rem;
+      font-size: 0.78rem; color: var(--ink-3);
+    }
+    .doc-footer__inner {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 0.75rem 1.25rem;
+    }
+    .doc-footer__left {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem 0.9rem;
+    }
+    .doc-footer__email {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      color: var(--ink-2); text-decoration: none; font-weight: 500;
+    }
+    .doc-footer__email:hover { color: var(--ink); }
+    .doc-footer__links { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .doc-footer__links a { color: var(--ink-2); text-decoration: none; }
+    .doc-footer__links a:hover { color: var(--ink); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a class="brand" href="/">
+        <span class="brand__dot" aria-hidden="true"></span>
+        <span>Terms</span>
+      </a>
+      <nav class="nav" aria-label="Documentation navigation">
+        <a href="/">Home</a>
+        <a href="/doc.html">Doc</a>
+        <a class="is-active" href="/terms.html">Terms</a>
+        <a href="/service.html">Service</a>
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+          <svg class="theme-btn__sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+          <svg class="theme-btn__moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="doc-hero">
+      <div class="container">
+        <p class="eyebrow">Legal · Stable Night</p>
+        <h1 class="doc-title">Terms of <em>Use</em></h1>
+        <p class="doc-lede">
+          Plain, readable terms governing your access to Stable Night pages, creative publications, and official ID. link redirects.
+        </p>
+        <div class="meta-strip">
+          <span>Effective: December 2026</span>
+          <span>Contact: ink@stablenight.com</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="doc-body">
+      <div class="container doc-grid">
+        <article class="doc-card">
+          <h2>1. Acceptance of Terms</h2>
+          <p>
+            By visiting or using <strong>stablenight.com</strong>, its documentation pages, or any official redirect hosted under this domain, you agree to comply with these Terms of Use and all applicable laws.
+          </p>
+        </article>
+
+        <article class="doc-card">
+          <h2>2. Creative Works &amp; Intellectual Property</h2>
+          <p>
+            All original stories, monographs, excerpts, editorial copy, brand marks, and layouts published on Stable Night remain the intellectual property of Stable Night unless otherwise stated. You may read, share links, and quote brief passages with attribution, but may not republish full works commercially without written permission.
+          </p>
+        </article>
+
+        <article class="doc-card">
+          <h2>3. Responsible Use &amp; Anti-Impersonation</h2>
+          <p>
+            You agree not to scrape, disrupt, mirror, or misuse Stable Night infrastructure, and never to misrepresent external accounts as official Stable Night or ID. channels. Verified links are listed exclusively on <a href="/id">/id</a> and documented in <a href="/doc.html">Doc</a>.
+          </p>
+        </article>
+
+        <article class="doc-card">
+          <h2>4. External Platforms &amp; Disclaimers</h2>
+          <p>
+            Links to external reading and social platforms (such as Bluesky, Substack, Webnovel, Inkitt, Goodreads, YouTube, Discord, X, Facebook, and Instagram) redirect you to third-party services governed by their own terms and privacy policies. Stable Night provides its site and link hub “as is” without warranties of uninterrupted availability.
+          </p>
+        </article>
+
+        <article class="doc-card">
+          <h2>5. Changes &amp; Questions</h2>
+          <p>
+            These terms may be updated as Stable Night grows. For permissions, takedown inquiries, or questions about these terms, reach out at <a href="mailto:ink@stablenight.com">ink@stablenight.com</a>.
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="doc-footer">
+    <div class="container doc-footer__inner">
+      <div class="doc-footer__left">
+        <span>© 2026 Stable Night.</span>
+        <a class="doc-footer__email" href="mailto:ink@stablenight.com">ink@stablenight.com</a>
+      </div>
+      <div class="doc-footer__links">
+        <a href="/doc.html">Doc</a>
+        <a href="/terms.html">Terms</a>
+        <a href="/service.html">Service</a>
+        <a href="/">Back to site ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('theme-toggle');
+      var meta = document.querySelector('meta[name="theme-color"]');
+
+      function applyTheme(theme, persist) {
+        var normalized = theme === 'dark' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', normalized);
+        if (meta) meta.setAttribute('content', normalized === 'dark' ? '#08080a' : '#ffffff');
+        if (btn) {
+          btn.setAttribute('aria-pressed', String(normalized === 'dark'));
+          btn.setAttribute('aria-label', normalized === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+        }
+        if (persist) {
+          try { localStorage.setItem('carbon-theme', normalized); } catch (e) {}
+        }
+      }
+
+      var initial = document.documentElement.getAttribute('data-theme') || 'light';
+      applyTheme(initial, false);
+
+      if (btn) {
+        btn.addEventListener('click', function () {
+          var current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+          applyTheme(current === 'dark' ? 'light' : 'dark', true);
+        });
+      }
+
+      window.addEventListener('storage', function (e) {
+        if (e.key === 'carbon-theme' && (e.newValue === 'dark' || e.newValue === 'light')) {
+          applyTheme(e.newValue, false);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
